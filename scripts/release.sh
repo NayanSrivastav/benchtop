@@ -29,6 +29,9 @@ sync develop
 git checkout -q -b "release/$v"
 
 echo "$v" > VERSION
+# The sidebar shows the version, so keep it in step.
+sed -i.bak -E "s/const VERSION='[0-9]+\.[0-9]+\.[0-9]+'/const VERSION='$v'/" tabs/shell.js && rm -f tabs/shell.js.bak
+grep -q "const VERSION='$v'" tabs/shell.js || { echo "Could not update the version in tabs/shell.js" >&2; exit 1; }
 python3 - "$v" <<'PY'
 import sys, datetime, re
 v = sys.argv[1]

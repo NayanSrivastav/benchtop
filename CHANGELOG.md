@@ -5,6 +5,11 @@ New work goes under **Unreleased**; `scripts/release.sh` turns that section into
 
 ## Unreleased
 
+### Added
+- About dialog with what Benchtop does, how your data is handled, shortcuts, license and links. Open it from the sidebar footer, the ⓘ button or the launcher.
+- Version number in the sidebar footer.
+- Page description and link-preview metadata for the hosted copy.
+
 ### Changed
 - The HTTP tool's proxy hint now names the Benchtop folder instead of a fixed path.
 
