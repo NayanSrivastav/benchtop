@@ -5,6 +5,9 @@ New work goes under **Unreleased**; `scripts/release.sh` turns that section into
 
 ## Unreleased
 
+### Changed
+- The HTTP tool's proxy hint now names the Benchtop folder instead of a fixed path.
+
 ## v1.0.0 - 2026-12-10
 
 First public release.
