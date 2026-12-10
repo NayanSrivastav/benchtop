@@ -1,6 +1,6 @@
 /* Shell: grouped sidebar, Cmd+K launcher, smart paste and the About dialog. Loaded after every tab, so all Bench hooks exist. */
 (()=>{
-  const VERSION='1.0.0'; // kept in step with the VERSION file by scripts/release.sh
+  const VERSION='1.1.0'; // kept in step with the VERSION file by scripts/release.sh
   const REPO='https://github.com/NayanSrivastav/benchtop';
   const I={ // 24px line icons
     json:'<path d="M8 3H7a2 2 0 0 0-2 2v5a2 2 0 0 1-2 2 2 2 0 0 1 2 2v5a2 2 0 0 0 2 2h1"/><path d="M16 21h1a2 2 0 0 0 2-2v-5a2 2 0 0 1 2-2 2 2 0 0 1-2-2V5a2 2 0 0 0-2-2h-1"/>',

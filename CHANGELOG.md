@@ -5,6 +5,8 @@ New work goes under **Unreleased**; `scripts/release.sh` turns that section into
 
 ## Unreleased
 
+## v1.1.0 - 2026-12-10
+
 ### Added
 - About dialog with what Benchtop does, how your data is handled, shortcuts, license and links. Open it from the sidebar footer, the ⓘ button or the launcher.
 - Version number in the sidebar footer.
