@@ -385,6 +385,12 @@ table.kv td.bad{color:var(--err)}
 .sd-brand b{flex:1;font-weight:650}
 #sd-col{border:0;background:transparent;color:var(--mut);padding:0 6px;font-size:15px;line-height:22px}
 #sd-col:hover{color:var(--fg);background:var(--hover)}
+.sd-local{display:flex;align-items:center;gap:9px;margin:0 0 8px;padding:8px 10px;border:1px solid color-mix(in srgb,var(--str) 45%,transparent);border-radius:9px;background:color-mix(in srgb,var(--str) 10%,transparent);color:var(--str);cursor:help}
+.sd-local .ic{width:20px;height:20px}
+.sd-local b{display:block;font-size:13px;font-weight:650;line-height:1.2}
+.sd-local span{display:block;font-size:11px;line-height:1.3;color:var(--fg);opacity:.8}
+#side.col .sd-local{justify-content:center;padding:8px 0}
+#side.col .sd-local div{display:none}
 .sd-search{display:flex;align-items:center;gap:8px;width:100%;padding:6px 8px;margin-bottom:6px;color:var(--mut);background:var(--bg);text-align:left}
 .sd-search span{flex:1;white-space:nowrap;overflow:hidden}
 #side kbd,#pal kbd{font:11px ui-monospace,Menlo,monospace;color:var(--mut);border:1px solid var(--line);border-radius:4px;padding:0 4px;background:var(--bg)}
@@ -500,9 +506,10 @@ table.kv td.bad{color:var(--err)}
 <rect x="4.5" y="22" width="23" height="3.6" rx="1.6" fill="#fff"/>
 <rect x="8" y="25.6" width="3.2" height="4.4" rx="1" fill="#fff" opacity=".9"/>
 <rect x="20.8" y="25.6" width="3.2" height="4.4" rx="1" fill="#fff" opacity=".9"/></svg><b>Benchtop</b><button id="sd-col" title="Collapse or expand the sidebar">&laquo;</button></div>
+  <div class="sd-local" title="Every tool runs inside this browser tab. Nothing you paste, type or drop is uploaded. No accounts, no analytics, no cookies."><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg><div><b>100% local</b><span>Your data never leaves your machine</span></div></div>
   <button id="sd-k" class="sd-search" title="Search tools, or paste anything (Cmd+K)"><span>Search or paste</span><kbd>⌘K</kbd></button>
   <div id="sd-list"></div>
-  <div class="sd-foot"><span class="sd-note" title="Every tool runs in this tab. Only the HTTP tool sends requests, and only through proxy.py on your machine.">Local only · <a href="#" id="sd-about-l">About</a><br><span id="sd-ver"></span> · MIT</span><button id="sd-info" title="About Benchtop"></button><button id="bTheme" title="Switch light or dark theme"></button></div>
+  <div class="sd-foot"><span class="sd-note" title="Every tool runs in this tab. Only the HTTP tool sends requests, and only through proxy.py on your machine."><a href="#" id="sd-about-l">About</a><br><span id="sd-ver"></span> · MIT</span><button id="sd-info" title="About Benchtop"></button><button id="bTheme" title="Switch light or dark theme"></button></div>
 </nav>
 <div id="main">
 <section class="panel" id="p-json">

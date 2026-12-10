@@ -193,7 +193,7 @@
     <div class="ab-box" role="dialog" aria-modal="true" aria-labelledby="ab-t">
       <div class="ab-head">${document.querySelector('.sd-brand .logo').outerHTML}<h2 id="ab-t">Benchtop</h2><span class="chip">v${VERSION}</span><span class="sp"></span><button class="ab-x" title="Close (Esc)">&times;</button></div>
       <p>Everyday developer tools in one page: JSON, Diff, Markdown, Base64, URL, JWT, Epoch, World time, HTTP, Image and Notes, plus a small puzzle for a break.</p>
-      <h3>Your data stays with you</h3>
+      <h3>100% local. Your data never leaves your machine.</h3>
       <ul>
         <li>Every tool runs inside this browser tab. Nothing you paste, type or drop is uploaded.</li>
         <li>The page blocks all network requests. The one exception is the HTTP tool, which talks only to <code>proxy.py</code> running on your own computer.</li>

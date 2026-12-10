@@ -24,7 +24,7 @@
       <button id="ht-curl">Copy cURL</button>
       <button id="ht-py">Copy Python</button>
       <button id="ht-hbtn">History</button>
-      <span id="ht-px" class="chip warn" title="Click to copy the start command">proxy ?</span>
+      <span id="ht-px" class="chip warn" title="Checked when you press Send. Click to copy the start command.">proxy: checked on Send</span>
     </div>
     <div id="ht-hist" class="ht-hist hide"></div>
     <div class="cols">
@@ -338,7 +338,9 @@
 
   apply(load(K.draft));
   try{vTa.value=localStorage.getItem(K.vars)||''}catch(e){}
-  Bench.onShow.http=()=>{ping();url.focus()};
+  // Do not contact the proxy just because the tab opened. On the hosted page the browser asks for
+  // local-network permission the first time it is contacted, so that should happen only on Send.
+  Bench.onShow.http=()=>{url.focus()};
   // Used by the Cmd+K launcher and smart paste.
   Bench.http={
     importCurl:t=>{Bench.show('http');importCurl(t)},
