@@ -5,6 +5,18 @@ New work goes under **Unreleased**; `scripts/release.sh` turns that section into
 
 ## Unreleased
 
+## v1.1.0 - 2026-12-10
+
+### Added
+- About dialog with what Benchtop does, how your data is handled, shortcuts, license and links. Open it from the sidebar footer, the ⓘ button or the launcher.
+- Version number in the sidebar footer.
+- A "100% local" badge at the top of the sidebar.
+- Page description and link-preview metadata for the hosted copy.
+
+### Changed
+- The HTTP tool contacts the local proxy only when you press Send, so the browser no longer asks for local-network access just because the tab opened.
+- The HTTP tool's proxy hint now names the Benchtop folder instead of a fixed path.
+
 ## v1.0.0 - 2026-12-10
 
 First public release.

@@ -6,7 +6,17 @@
 <!-- Blocks every network request except calls to the local Benchtop proxy (proxy.py on 127.0.0.1:8765), which only the HTTP tab uses. No CDN, no remote images, no forms. Scripts may only come from this site or local files. -->
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src http://127.0.0.1:8765; script-src 'self' file: 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; base-uri 'self' file:; form-action 'none'">
 <!--BASE-->
-<title>Benchtop</title>
+<title>Benchtop · developer tools that stay on your machine</title>
+<meta name="description" content="Everyday developer tools in one local page: JSON viewer, HTTP client, JWT decoder, Base64 and URL encoders, Markdown preview, image optimizer, time zones and more. Runs in your browser; nothing you paste is uploaded.">
+<meta name="author" content="Nayan Srivastava">
+<meta name="color-scheme" content="light dark">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Benchtop · developer tools that stay on your machine">
+<meta property="og:description" content="Everyday developer tools in one local page: JSON viewer, HTTP client, JWT decoder, Base64 and URL encoders, Markdown preview, image optimizer, time zones and more. Runs in your browser; nothing you paste is uploaded.">
+<meta property="og:url" content="https://nayansrivastav.github.io/benchtop/">
+<meta property="og:image" content="https://nayansrivastav.github.io/benchtop/docs/screenshot.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="license" href="LICENSE">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJiZyIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzU4YTZmZiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzgyNTBkZiIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPgo8cmVjdCB3aWR0aD0iMzIiIGhlaWdodD0iMzIiIHJ4PSI4IiBmaWxsPSJ1cmwoI2JnKSIvPgo8cGF0aCBkPSJNMTMgNS41QzEwLjYgNS41IDEwLjYgNy41IDEwLjYgOS42QzEwLjYgMTEuOCA5LjIgMTIuMyA4IDEyLjhDOS4yIDEzLjMgMTAuNiAxMy44IDEwLjYgMTZDMTAuNiAxOC4xIDEwLjYgMjAuMSAxMyAyMC4xIiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMi4xIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KPHBhdGggZD0iTTE5IDUuNUMyMS40IDUuNSAyMS40IDcuNSAyMS40IDkuNkMyMS40IDExLjggMjIuOCAxMi4zIDI0IDEyLjhDMjIuOCAxMy4zIDIxLjQgMTMuOCAyMS40IDE2QzIxLjQgMTguMSAyMS40IDIwLjEgMTkgMjAuMSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjIuMSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+CjxjaXJjbGUgY3g9IjE2IiBjeT0iMTIuOCIgcj0iMS45IiBmaWxsPSIjZmZkMzNkIi8+CjxyZWN0IHg9IjQuNSIgeT0iMjIiIHdpZHRoPSIyMyIgaGVpZ2h0PSIzLjYiIHJ4PSIxLjYiIGZpbGw9IiNmZmYiLz4KPHJlY3QgeD0iOCIgeT0iMjUuNiIgd2lkdGg9IjMuMiIgaGVpZ2h0PSI0LjQiIHJ4PSIxIiBmaWxsPSIjZmZmIiBvcGFjaXR5PSIuOSIvPgo8cmVjdCB4PSIyMC44IiB5PSIyNS42IiB3aWR0aD0iMy4yIiBoZWlnaHQ9IjQuNCIgcng9IjEiIGZpbGw9IiNmZmYiIG9wYWNpdHk9Ii45Ii8+PC9zdmc+">
 <style>
 :root{--bg:#fff;--fg:#1f2328;--mut:#6e7781;--line:#d0d7de;--panel:#f6f8fa;--hover:#eef1f4;--key:#8250df;--str:#0a7d33;--num:#0550ae;--bool:#bc4c00;--null:#6e7781;--acc:#0969da;--hit:#fff1a8;--err:#cf222e}
@@ -375,6 +385,12 @@ table.kv td.bad{color:var(--err)}
 .sd-brand b{flex:1;font-weight:650}
 #sd-col{border:0;background:transparent;color:var(--mut);padding:0 6px;font-size:15px;line-height:22px}
 #sd-col:hover{color:var(--fg);background:var(--hover)}
+.sd-local{display:flex;align-items:center;gap:9px;margin:0 0 8px;padding:8px 10px;border:1px solid color-mix(in srgb,var(--str) 45%,transparent);border-radius:9px;background:color-mix(in srgb,var(--str) 10%,transparent);color:var(--str);cursor:help}
+.sd-local .ic{width:20px;height:20px}
+.sd-local b{display:block;font-size:13px;font-weight:650;line-height:1.2}
+.sd-local span{display:block;font-size:11px;line-height:1.3;color:var(--fg);opacity:.8}
+#side.col .sd-local{justify-content:center;padding:8px 0}
+#side.col .sd-local div{display:none}
 .sd-search{display:flex;align-items:center;gap:8px;width:100%;padding:6px 8px;margin-bottom:6px;color:var(--mut);background:var(--bg);text-align:left}
 .sd-search span{flex:1;white-space:nowrap;overflow:hidden}
 #side kbd,#pal kbd{font:11px ui-monospace,Menlo,monospace;color:var(--mut);border:1px solid var(--line);border-radius:4px;padding:0 4px;background:var(--bg)}
@@ -389,15 +405,38 @@ table.kv td.bad{color:var(--err)}
 .sd-i.on::before{content:"";position:absolute;left:-8px;top:7px;bottom:7px;width:3px;border-radius:0 3px 3px 0;background:var(--acc)}
 .sd-foot{margin-top:auto;display:flex;align-items:center;gap:6px;padding:10px 4px 0;border-top:1px solid var(--line)}
 .sd-note{flex:1;font-size:11px;color:var(--mut);line-height:1.3}
-#bTheme{border:0;background:transparent;color:var(--mut);padding:4px 6px}
-#bTheme:hover{color:var(--fg);background:var(--hover)}
+#bTheme,#sd-info{border:0;background:transparent;color:var(--mut);padding:4px 6px}
+#bTheme:hover,#sd-info:hover{color:var(--fg);background:var(--hover)}
+.sd-note a{color:var(--mut);text-decoration:underline;text-decoration-color:color-mix(in srgb,var(--mut) 45%,transparent);text-underline-offset:2px}
+.sd-note a:hover{color:var(--acc)}
+#sd-ver{font-family:ui-monospace,Menlo,monospace;font-size:10.5px}
+#sd-info.new{position:relative}
+#sd-info.new::after{content:"";position:absolute;top:3px;right:3px;width:6px;height:6px;border-radius:50%;background:var(--acc)}
+.ab-box{width:min(560px,92vw);max-height:84vh;overflow:auto;background:var(--bg);border:1px solid var(--line);border-radius:14px;box-shadow:0 24px 64px rgba(0,0,0,.35);padding:22px 26px;animation:neFade .12s ease-out;font-size:14px;line-height:1.6}
+.ab-head{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+.ab-head .logo{width:38px;height:38px}
+.ab-head h2{margin:0;font-size:20px}
+.ab-head .chip{font:600 11px ui-monospace,Menlo,monospace;color:var(--mut);border-color:var(--line)}
+.ab-head .sp{flex:1}
+.ab-x{border:0;background:transparent;color:var(--mut);font-size:20px;line-height:1;padding:2px 8px}
+.ab-box h3{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--mut);margin:16px 0 4px}
+.ab-box p{margin:0 0 6px}
+.ab-box ul{margin:0;padding-left:18px}
+.ab-box li{margin:2px 0}
+.ab-box kbd{font:11px ui-monospace,Menlo,monospace;border:1px solid var(--line);border-radius:4px;padding:0 4px;background:var(--panel)}
+.ab-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.ab-links a{font-size:13px;padding:4px 12px;border:1px solid var(--line);border-radius:6px;color:var(--fg);text-decoration:none}
+.ab-links a:hover{background:var(--hover)}
+.ab-foot{margin-top:16px;padding-top:12px;border-top:1px solid var(--line);font-size:12px;color:var(--mut)}
+.ab-foot a{color:var(--mut)}
+.ab-box code{font:12.5px ui-monospace,Menlo,monospace;background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:0 4px}
 #side.col{width:58px}
 #side.col .sd-brand b,#side.col .sd-i span,#side.col .sd-i kbd,#side.col .sd-g,#side.col .sd-note,#side.col .sd-search span,#side.col .sd-search kbd{display:none}
 #side.col .sd-brand{flex-direction:column;gap:6px}
 #side.col #sd-col{transform:rotate(180deg)}
 #side.col .sd-g{display:block;height:1px;padding:0;margin:8px 6px;background:var(--line);font-size:0}
 #side.col .sd-i,#side.col .sd-search{justify-content:center;padding:8px 0}
-#side.col .sd-foot{justify-content:center}
+#side.col .sd-foot{justify-content:center;flex-direction:column;gap:2px}
 #pal{position:fixed;inset:0;z-index:80;background:color-mix(in srgb,#000 35%,transparent);backdrop-filter:blur(3px);display:flex;justify-content:center;align-items:flex-start;padding-top:12vh}
 .pal-box{width:min(640px,92vw);background:var(--bg);border:1px solid var(--line);border-radius:14px;box-shadow:0 24px 64px rgba(0,0,0,.35);overflow:hidden;animation:neFade .12s ease-out}
 .pal-in{display:flex;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid var(--line);color:var(--mut)}
@@ -456,6 +495,7 @@ table.kv td.bad{color:var(--err)}
 </style>
 </head>
 <body>
+<noscript><p style="padding:24px;font:15px sans-serif">Benchtop is a set of developer tools that runs entirely in your browser. Please turn on JavaScript to use it.</p></noscript>
 <div id="shell">
 <nav id="side">
   <div class="sd-brand"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#58a6ff"/><stop offset="1" stop-color="#8250df"/></linearGradient></defs>
@@ -466,9 +506,10 @@ table.kv td.bad{color:var(--err)}
 <rect x="4.5" y="22" width="23" height="3.6" rx="1.6" fill="#fff"/>
 <rect x="8" y="25.6" width="3.2" height="4.4" rx="1" fill="#fff" opacity=".9"/>
 <rect x="20.8" y="25.6" width="3.2" height="4.4" rx="1" fill="#fff" opacity=".9"/></svg><b>Benchtop</b><button id="sd-col" title="Collapse or expand the sidebar">&laquo;</button></div>
+  <div class="sd-local" title="Every tool runs inside this browser tab. Nothing you paste, type or drop is uploaded. No accounts, no analytics, no cookies."><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg><div><b>100% local</b><span>Your data never leaves your machine</span></div></div>
   <button id="sd-k" class="sd-search" title="Search tools, or paste anything (Cmd+K)"><span>Search or paste</span><kbd>⌘K</kbd></button>
   <div id="sd-list"></div>
-  <div class="sd-foot"><span class="sd-note" title="Every tool runs in this tab. Only the HTTP tab sends requests, and only through proxy.py on 127.0.0.1.">Local only · HTTP via local proxy</span><button id="bTheme" title="Switch light or dark theme"></button></div>
+  <div class="sd-foot"><span class="sd-note" title="Every tool runs in this tab. Only the HTTP tool sends requests, and only through proxy.py on your machine."><a href="#" id="sd-about-l">About</a><br><span id="sd-ver"></span> · MIT</span><button id="sd-info" title="About Benchtop"></button><button id="bTheme" title="Switch light or dark theme"></button></div>
 </nav>
 <div id="main">
 <section class="panel" id="p-json">

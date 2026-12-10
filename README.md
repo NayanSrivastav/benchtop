@@ -1,6 +1,6 @@
 # Benchtop
 
-Everyday developer tools in one local page. Open `index.html`, or use the hosted copy, and everything runs in your browser. There is nothing to install, no build step and no account. Your data stays on your machine.
+Everyday developer tools in one local page. Open `index.html`, or use the hosted copy, and everything runs in your browser. There is nothing to install, no build step and no account. **100% local: your data never leaves your machine.**
 
 **Live:** https://nayansrivastav.github.io/benchtop/
 

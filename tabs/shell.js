@@ -1,5 +1,7 @@
-/* Shell: grouped sidebar, Cmd+K launcher and smart paste. Loaded after every tab, so all Bench hooks exist. */
+/* Shell: grouped sidebar, Cmd+K launcher, smart paste and the About dialog. Loaded after every tab, so all Bench hooks exist. */
 (()=>{
+  const VERSION='1.1.0'; // kept in step with the VERSION file by scripts/release.sh
+  const REPO='https://github.com/NayanSrivastav/benchtop';
   const I={ // 24px line icons
     json:'<path d="M8 3H7a2 2 0 0 0-2 2v5a2 2 0 0 1-2 2 2 2 0 0 1 2 2v5a2 2 0 0 0 2 2h1"/><path d="M16 21h1a2 2 0 0 0 2-2v-5a2 2 0 0 1 2-2 2 2 0 0 1-2-2V5a2 2 0 0 0-2-2h-1"/>',
     diff:'<path d="M12 3v14"/><path d="M5 10h14"/><path d="M5 21h14"/>',
@@ -16,6 +18,7 @@
     search:'<circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/>',
     theme:'<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9z"/>',
     paste:'<rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/>',
+    info:'<circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/>',
     hist:'<path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 2"/>'
   };
   const svg=k=>`<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${I[k]||''}</svg>`;
@@ -46,6 +49,8 @@
   listEl.innerHTML=html;
   $('#sd-k').insertAdjacentHTML('afterbegin',svg('search'));
   $('#bTheme').innerHTML=svg('theme');
+  $('#sd-info').innerHTML=svg('info');
+  $('#sd-ver').textContent='v'+VERSION;
   listEl.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>Bench.show(b.dataset.tab)));
   const setCol=on=>{side.classList.toggle('col',on);try{localStorage.setItem('bt-side-col',on?'1':'0')}catch(e){}};
   $('#sd-col').addEventListener('click',()=>setCol(!side.classList.contains('col')));
@@ -140,6 +145,8 @@
         .forEach(x=>rows.push({sec:'Recent requests',icon:'hist',label:x.method+' '+x.url,sub:(x.status??'failed')+' · '+ago(x.at),run:()=>Bench.http.restore(x),mono:true}));
       (Bench.notes?.list()||[]).filter(n=>score(n.title,query)>0).slice(0,lim)
         .forEach(n=>rows.push({sec:'Notes',icon:'notes',label:n.title,sub:ago(n.updated),run:()=>Bench.notes.open(n.id)}));
+      if(score('about benchtop help license privacy version shortcuts keyboard',query)>0)
+        rows.push({sec:'Benchtop',icon:'info',label:'About Benchtop',sub:'v'+VERSION+' · MIT',run:openAbout});
     }
     sel=Math.min(sel,Math.max(0,rows.length-1));
     let h='',sec='';
@@ -180,5 +187,47 @@
   addEventListener('keydown',e=>{
     if((e.metaKey||e.ctrlKey)&&!e.altKey&&!e.shiftKey&&e.key.toLowerCase()==='k'){e.preventDefault();pal.classList.contains('hide')?openPal():closePal()}
   },true);
+  /* ---------- About ---------- */
+  const mac=/Mac|iPhone|iPad/.test(navigator.platform),K=mac?'⌘':'Ctrl ';
+  document.body.insertAdjacentHTML('beforeend',`<div id="about" class="hide" style="position:fixed;inset:0;z-index:85;background:color-mix(in srgb,#000 35%,transparent);backdrop-filter:blur(3px);display:flex;justify-content:center;align-items:center">
+    <div class="ab-box" role="dialog" aria-modal="true" aria-labelledby="ab-t">
+      <div class="ab-head">${document.querySelector('.sd-brand .logo').outerHTML}<h2 id="ab-t">Benchtop</h2><span class="chip">v${VERSION}</span><span class="sp"></span><button class="ab-x" title="Close (Esc)">&times;</button></div>
+      <p>Everyday developer tools in one page: JSON, Diff, Markdown, Base64, URL, JWT, Epoch, World time, HTTP, Image and Notes, plus a small puzzle for a break.</p>
+      <h3>100% local. Your data never leaves your machine.</h3>
+      <ul>
+        <li>Every tool runs inside this browser tab. Nothing you paste, type or drop is uploaded.</li>
+        <li>The page blocks all network requests. The one exception is the HTTP tool, which talks only to <code>proxy.py</code> running on your own computer.</li>
+        <li>Settings, notes and request history are saved in this browser's local storage. Clearing site data removes them.</li>
+        <li>No accounts, no analytics, no cookies, no ads.</li>
+      </ul>
+      <h3>Getting around</h3>
+      <ul>
+        <li><kbd>${K}K</kbd> opens the launcher: jump to a tool, a recent request or a note.</li>
+        <li>Paste anything with nothing selected, such as a JWT, a curl command, a timestamp or an image, and Benchtop opens the right tool.</li>
+        <li><kbd>Alt</kbd>+<kbd>1</kbd> to <kbd>0</kbd> switch between the first ten tools.</li>
+      </ul>
+      <div class="ab-links">
+        <a href="${REPO}" target="_blank" rel="noopener noreferrer">Source on GitHub</a>
+        <a href="${REPO}/blob/develop/CHANGELOG.md" target="_blank" rel="noopener noreferrer">What's new</a>
+        <a href="${REPO}/issues/new" target="_blank" rel="noopener noreferrer">Report an issue</a>
+        <a href="${REPO}#the-http-tool-and-its-local-proxy" target="_blank" rel="noopener noreferrer">Set up the HTTP proxy</a>
+      </div>
+      <div class="ab-foot">Free and open source under the <a href="${REPO}/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT License</a>. © 2026 <a href="https://github.com/NayanSrivastav" target="_blank" rel="noopener noreferrer">Nayan Srivastava</a>. Provided as is, without warranty.</div>
+    </div></div>`);
+  const about=$('#about');
+  function openAbout(){
+    closePal();about.classList.remove('hide');about.querySelector('.ab-x').focus();
+    $('#sd-info').classList.remove('new');
+    try{localStorage.setItem('bt-about-seen',VERSION)}catch(e){}
+  }
+  const closeAbout=()=>about.classList.add('hide');
+  about.querySelector('.ab-x').addEventListener('click',closeAbout);
+  about.addEventListener('mousedown',e=>{if(e.target===about)closeAbout()});
+  addEventListener('keydown',e=>{if(e.key==='Escape'&&!about.classList.contains('hide')){e.preventDefault();closeAbout()}});
+  $('#sd-info').addEventListener('click',openAbout);
+  $('#sd-about-l').addEventListener('click',e=>{e.preventDefault();openAbout()});
+  // A small dot on the info button until the About box has been seen for this version.
+  try{if(localStorage.getItem('bt-about-seen')!==VERSION)$('#sd-info').classList.add('new')}catch(e){}
+
   if(!/Mac|iPhone|iPad/.test(navigator.platform))document.querySelectorAll('#sd-k kbd').forEach(k=>k.textContent='Ctrl K');
 })();
