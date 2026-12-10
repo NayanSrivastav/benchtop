@@ -5,8 +5,6 @@ New work goes under **Unreleased**; `scripts/release.sh` turns that section into
 
 ## Unreleased
 
-## v1.0.0 - 2026-12-10
-
 First public release.
 
 ### Tools
