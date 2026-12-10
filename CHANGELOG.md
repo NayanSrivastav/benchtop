@@ -5,6 +5,8 @@ New work goes under **Unreleased**; `scripts/release.sh` turns that section into
 
 ## Unreleased
 
+## v1.2.0 - 2026-12-10
+
 ### Added
 - **Redact**: find and replace secrets and personal data in pasted text, with labels, masks or blocks. Runs only in the tab; the text is never saved.
 
