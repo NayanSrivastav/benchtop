@@ -19,6 +19,7 @@
     theme:'<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9z"/>',
     paste:'<rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/>',
     info:'<circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/>',
+    redact:'<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M8 11h8"/><path d="M8 14h5"/>',
     hist:'<path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 2"/>'
   };
   const svg=k=>`<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${I[k]||''}</svg>`;
@@ -30,6 +31,7 @@
     {id:'b64',name:'Base64',g:'Encode',k:'2',kw:'encode decode base64'},
     {id:'url',name:'URL',g:'Encode',k:'3',kw:'encode decode percent query string'},
     {id:'jwt',name:'JWT',g:'Encode',k:'4',kw:'token decode bearer claims'},
+    {id:'redact',name:'Redact',g:'Privacy',k:'',kw:'redact pii secrets mask scrub sanitize personal data tokens passwords logs'},
     {id:'epoch',name:'Epoch',g:'Time',k:'6',kw:'unix timestamp seconds millis date'},
     {id:'time',name:'World time',g:'Time',k:'7',kw:'timezone ist utc clock zones'},
     {id:'http',name:'HTTP',g:'Network',k:'9',kw:'request api postman curl rest'},
@@ -96,6 +98,8 @@
       out.push({id:'b64',label:'Base64-decode',run:()=>setIn('b64','#b64-in',t,'d')});
     if(!one&&!out.some(x=>x.id==='json')&&/(^|\n)(#{1,6}\s|\s*[-*+]\s|\s*\d+\.\s|>\s|```)|\[[^\]]+\]\([^)]+\)/.test(t))
       out.push({id:'md',label:'Preview Markdown',run:()=>Bench.md.load(raw)});
+    // Text holding secrets or personal data: offer Redact. It comes last, so it never takes over a paste another tool fits.
+    if(Bench.redact&&t.length<200000&&Bench.redact.count(raw)>0)out.push({id:'redact',label:'Redact secrets and personal data',run:()=>Bench.redact.load(raw)});
     return out;
   }
   const imageFiles=dt=>[...(dt?.items||[])].filter(i=>i.kind==='file'&&/^image\//.test(i.type)).map(i=>i.getAsFile());
@@ -192,7 +196,7 @@
   document.body.insertAdjacentHTML('beforeend',`<div id="about" class="hide" style="position:fixed;inset:0;z-index:85;background:color-mix(in srgb,#000 35%,transparent);backdrop-filter:blur(3px);display:flex;justify-content:center;align-items:center">
     <div class="ab-box" role="dialog" aria-modal="true" aria-labelledby="ab-t">
       <div class="ab-head">${document.querySelector('.sd-brand .logo').outerHTML}<h2 id="ab-t">Benchtop</h2><span class="chip">v${VERSION}</span><span class="sp"></span><button class="ab-x" title="Close (Esc)">&times;</button></div>
-      <p>Everyday developer tools in one page: JSON, Diff, Markdown, Base64, URL, JWT, Epoch, World time, HTTP, Image and Notes, plus a small puzzle for a break.</p>
+      <p>Everyday developer tools in one page: JSON, Diff, Markdown, Base64, URL, JWT, Redact, Epoch, World time, HTTP, Image and Notes, plus a small puzzle for a break.</p>
       <h3>100% local. Your data never leaves your machine.</h3>
       <ul>
         <li>Every tool runs inside this browser tab. Nothing you paste, type or drop is uploaded.</li>

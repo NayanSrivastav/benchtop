@@ -16,6 +16,7 @@ Everyday developer tools in one local page. Open `index.html`, or use the hosted
 | Encode | **Base64** | Encode and decode, UTF-8 safe, with URL-safe and padding options. |
 | | **URL** | Percent-encode and decode, and split a URL into its parts. |
 | | **JWT** | Decode the header and claims, check expiry, and verify HS256, HS384 and HS512 signatures. |
+| Privacy | **Redact** | Find and replace secrets and personal data in logs, JSON or any text: API keys, tokens, JWTs, passwords, private keys, emails, phone numbers, card numbers, IPs, SSN, Aadhaar and PAN, plus your own terms. Labels keep the same value linked, as in `[EMAIL_1]`. |
 | Time | **Epoch** | Convert timestamps in seconds, milliseconds, microseconds or nanoseconds, and dates back to epoch. |
 | | **World time** | Clocks for any time zone with DST handled, plus a timeline for planning meetings. |
 | Network | **HTTP** | A light Postman: method, headers, body, Bearer or Basic auth, `{{variables}}`, history, cURL import and export, and Python `requests` code. |
