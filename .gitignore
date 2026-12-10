@@ -1,0 +1,17 @@
+# OS and editor files
+.DS_Store
+.idea/
+.vscode/
+*.swp
+
+# Python
+__pycache__/
+*.pyc
+
+# Local notes folder the Notes tab can sync to. It holds personal notes, so it never goes into the repo.
+notes/
+
+# Logs and scratch
+*.log
+*.bak
+*.tmp

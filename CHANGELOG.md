@@ -1,0 +1,26 @@
+# Changelog
+
+All notable changes are listed here. Versions follow [Semantic Versioning](https://semver.org).
+New work goes under **Unreleased**; `scripts/release.sh` turns that section into the next version.
+
+## Unreleased
+
+## v1.0.0 - 2026-12-10
+
+First public release.
+
+### Tools
+- **JSON**: format, tree view, search, remove nulls, copy pretty or minified, open files.
+- **Diff**: compare two JSON documents and list every changed path.
+- **Markdown**: live preview with tables, task lists, callouts and code highlighting; copy formatted, copy HTML, print to PDF.
+- **Base64**, **URL** and **JWT**: encode and decode, UTF-8 safe.
+- **Epoch** and **World time**: timestamps in any unit, time zones with DST, a meeting-planner timeline.
+- **HTTP**: a light Postman. Headers, body, auth, variables, history, cURL import and export, Python code. Sends through a small local proxy.
+- **Image**: compress, resize and convert to WebP, JPEG or PNG in the browser; strips metadata.
+- **Notes**: a Markdown-style notes editor that can sync to a local folder.
+- **Checksum**: a 60-second number puzzle for a short break.
+
+### Shell
+- Grouped sidebar that collapses to icons.
+- Cmd+K launcher for tools, recent requests and notes.
+- Smart paste: a JWT, curl command, timestamp, JSON, Base64, URL-encoded text, Markdown or image opens in the right tool.
