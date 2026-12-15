@@ -27,7 +27,7 @@
 
   const TOOLS=[
     {id:'json',name:'JSON',g:'Data',k:'1',kw:'format pretty tree viewer validate'},
-    {id:'diff',name:'Diff',g:'Data',k:'8',kw:'compare text json changes'},
+    {id:'diff',name:'JSON diff',g:'Data',k:'8',kw:'diff compare text json changes'},
     {id:'md',name:'Markdown',g:'Data',k:'0',kw:'md readme preview render'},
     {id:'b64',name:'Base64',g:'Encode',k:'2',kw:'encode decode base64'},
     {id:'url',name:'URL',g:'Encode',k:'3',kw:'encode decode percent query string'},
@@ -198,7 +198,7 @@
   document.body.insertAdjacentHTML('beforeend',`<div id="about" class="hide" style="position:fixed;inset:0;z-index:85;background:color-mix(in srgb,#000 35%,transparent);backdrop-filter:blur(3px);display:flex;justify-content:center;align-items:center">
     <div class="ab-box" role="dialog" aria-modal="true" aria-labelledby="ab-t">
       <div class="ab-head">${document.querySelector('.sd-brand .logo').outerHTML}<h2 id="ab-t">Benchtop</h2><span class="chip">v${VERSION}</span><span class="sp"></span><button class="ab-x" title="Close (Esc)">&times;</button></div>
-      <p>Everyday developer tools in one page: JSON, Diff, Markdown, Base64, URL, JWT, Redact, Epoch, World time, HTTP, Image, PDF unlock and Notes, plus a small puzzle for a break.</p>
+      <p>Everyday developer tools in one page: JSON, JSON diff, Markdown, Base64, URL, JWT, Redact, Epoch, World time, HTTP, Image, PDF unlock and Notes, plus a small puzzle for a break.</p>
       <h3>100% local. Your data never leaves your machine.</h3>
       <ul>
         <li>Every tool runs inside this browser tab. Nothing you paste, type or drop is uploaded.</li>

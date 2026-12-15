@@ -11,7 +11,7 @@ Everyday developer tools in one local page. Open `index.html`, or use the hosted
 | Group | Tool | What it does |
 |---|---|---|
 | Data | **JSON** | Format, validate and explore JSON as a tree. Search keys and values, remove nulls, copy it pretty or minified, open files. |
-| | **Diff** | Compare two JSON documents by value and list every added, removed and changed path. |
+| | **JSON diff** | Compare two JSON documents by value and list every added, removed and changed path. |
 | | **Markdown** | Live preview with tables, task lists, callouts and code highlighting. Copy it formatted for Confluence, Jira or email, copy the HTML, or print to PDF. |
 | Encode | **Base64** | Encode and decode, UTF-8 safe, with URL-safe and padding options. |
 | | **URL** | Percent-encode and decode, and split a URL into its parts. |
