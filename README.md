@@ -21,6 +21,7 @@ Everyday developer tools in one local page. Open `index.html`, or use the hosted
 | | **World time** | Clocks for any time zone with DST handled, plus a timeline for planning meetings. |
 | Network | **HTTP** | A light Postman: method, headers, body, Bearer or Basic auth, `{{variables}}`, history, cURL import and export, and Python `requests` code. |
 | Media | **Image** | Compress, resize and convert to WebP, JPEG or PNG in the browser. Removes metadata such as GPS location. |
+| | **PDF unlock** | Remove the password from a PDF when you know it, either the open password or the owner password. Supports RC4 and AES-128 and AES-256. The file and the password stay in the tab. |
 | Write | **Notes** | A clean notes editor with Markdown-style shortcuts. It can sync to a folder on your disk. |
 | Break | **Checksum** | A 60-second number puzzle for a short break. |
 

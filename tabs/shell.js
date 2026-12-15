@@ -13,6 +13,7 @@
     time:'<circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/>',
     http:'<path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4z"/>',
     image:'<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3-3a2 2 0 0 0-2.8 0L6 21"/>',
+    pdf:'<rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 9.9-1"/>',
     game:'<path d="M18 7V4H6l6 8-6 8h12v-3"/>',
     notes:'<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>',
     search:'<circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/>',
@@ -36,6 +37,7 @@
     {id:'time',name:'World time',g:'Time',k:'7',kw:'timezone ist utc clock zones'},
     {id:'http',name:'HTTP',g:'Network',k:'9',kw:'request api postman curl rest'},
     {id:'image',name:'Image',g:'Media',k:'',kw:'compress resize convert webp jpeg png optimize'},
+    {id:'pdf',name:'PDF unlock',g:'Media',k:'',kw:'pdf password remove unlock decrypt protected restrictions'},
     {id:'notes',name:'Notes',g:'Write',k:'5',kw:'note write scratch todo'},
     {id:'game',name:'Checksum',g:'Break',k:'',kw:'game play break puzzle numbers fun'}
   ];
@@ -196,7 +198,7 @@
   document.body.insertAdjacentHTML('beforeend',`<div id="about" class="hide" style="position:fixed;inset:0;z-index:85;background:color-mix(in srgb,#000 35%,transparent);backdrop-filter:blur(3px);display:flex;justify-content:center;align-items:center">
     <div class="ab-box" role="dialog" aria-modal="true" aria-labelledby="ab-t">
       <div class="ab-head">${document.querySelector('.sd-brand .logo').outerHTML}<h2 id="ab-t">Benchtop</h2><span class="chip">v${VERSION}</span><span class="sp"></span><button class="ab-x" title="Close (Esc)">&times;</button></div>
-      <p>Everyday developer tools in one page: JSON, Diff, Markdown, Base64, URL, JWT, Redact, Epoch, World time, HTTP, Image and Notes, plus a small puzzle for a break.</p>
+      <p>Everyday developer tools in one page: JSON, Diff, Markdown, Base64, URL, JWT, Redact, Epoch, World time, HTTP, Image, PDF unlock and Notes, plus a small puzzle for a break.</p>
       <h3>100% local. Your data never leaves your machine.</h3>
       <ul>
         <li>Every tool runs inside this browser tab. Nothing you paste, type or drop is uploaded.</li>

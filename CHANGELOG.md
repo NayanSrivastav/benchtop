@@ -5,6 +5,9 @@ New work goes under **Unreleased**; `scripts/release.sh` turns that section into
 
 ## Unreleased
 
+### Added
+- **PDF unlock**: remove the password from a PDF when you know it. Either the open password or the owner password works, and the new file has no print or copy restrictions. Handles RC4 40 and 128 bit, AES-128 and AES-256, and object streams. Runs only in the tab; the file and the password are never uploaded or saved.
+
 ## v1.2.0 - 2026-12-10
 
 ### Added
